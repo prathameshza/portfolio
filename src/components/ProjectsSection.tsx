@@ -1,105 +1,129 @@
+import { useState } from "react";
+import { ArrowUpRight, SearchX } from "lucide-react";
+import { projects } from "@/data/portfolio";
+import ProjectDiagram from "./ProjectDiagram";
 
-import React from "react";
-import Section from "./Section";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import TechBadge from "./TechBadge";
-import { Button } from "@/components/ui/button";
-import { Calendar, ExternalLink } from "lucide-react";
+type Filter = "all" | "frontend" | "ai";
 
-interface ProjectProps {
-  title: string;
-  description: string[];
-  techStack: string[];
-  date: string;
-  link?: string;
+const filters: { id: Filter; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "frontend", label: "Front-end" },
+  { id: "ai", label: "AI & ML" },
+];
+
+interface ProjectsProps {
+  query: string;
+  onClear: () => void;
 }
 
-const Project: React.FC<ProjectProps> = ({ title, description, techStack, date, link }) => {
-  return (
-    <Card className="overflow-hidden h-full flex flex-col hover:shadow-md transition-shadow duration-300">
-      <CardHeader>
-        <div className="flex justify-between items-start">
-          <CardTitle className="text-xl">{title}</CardTitle>
-          <div className="flex items-center text-sm text-foreground/70">
-            <Calendar className="h-4 w-4 mr-1" />
-            <span>{date}</span>
-          </div>
-        </div>
-      </CardHeader>
-      <CardContent className="flex-grow">
-        <div className="space-y-4">
-          <div className="flex flex-wrap gap-2">
-            {techStack.map((tech) => (
-              <TechBadge key={tech} name={tech} />
-            ))}
-          </div>
-          <div className="space-y-2">
-            {description.map((desc, index) => (
-              <p key={index} className="text-foreground/80">{desc}</p>
-            ))}
-          </div>
-        </div>
-      </CardContent>
-      {link && (
-        <CardFooter>
-          <Button asChild variant="outline" size="sm" className="w-full">
-            <a href={link} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center">
-              <span>View Project</span>
-              <ExternalLink className="ml-2 h-4 w-4" />
-            </a>
-          </Button>
-        </CardFooter>
-      )}
-    </Card>
-  );
-};
+const Projects = ({ query, onClear }: ProjectsProps) => {
+  const [filter, setFilter] = useState<Filter>("all");
+  const q = query.trim().toLowerCase();
 
-const ProjectsSection: React.FC = () => {
-  const projects: ProjectProps[] = [
-    {
-      title: "Agri 360",
-      description: [
-        "A multi-modular project which involved user access management and user's inventory management for different agricultural operations.",
-        "Its main objective were to create a modern user interface for the legacy system used by the client for their back office users and add translations related to different languages mainly English, Portuguese.",
-        "Actively developed User Stories for the Growing module of Agri 360 in Sprint methodology.",
-        "Configured a CI pipeline to automate the build, testing, and deployment process, ensuring continuous integration and smooth updates.",
-        "Maintained development and testing environment for all the weekly updates of the application."
-      ],
-      techStack: ["React.JS", "Node.JS", "AzureDevOps", "Git", "REST API", "Material UI"],
-      date: "Jan 2025"
-    },
-    {
-      title: "ChatAI",
-      description: [
-        "Developed a chatbot interface with the APIs from Google's Gemini chat and vision model.",
-        "Key functionalities includes, chat, image generation, image and PDF summarization.",
-        "A collaborative final year project built with a team of four members."
-      ],
-      techStack: ["Python", "LLM", "Streamlit", "GenAI"],
-      date: "May 2023"
-    },
-    {
-      title: "Hindi OCR AI model",
-      description: [
-        "Developed an OCR model by fine-tuning TrOCR model with a custom created Hindi text and images pair dataset.",
-        "Successfully achieved approx 99 percent accuracy on the training dataset.",
-        "This OCR model though following the TrOCR architecture was tweaked for Hindi dataset where for vision encoder deit-base and for decoder bert-base models were used."
-      ],
-      techStack: ["Python", "PyTorch", "Deep Learning"],
-      date: "April 2023",
-      link: "https://www.kaggle.com/code/prathmeshzade/trocr-hi" // Replace with actual project link when available
-    }
-  ];
+  const visible = projects.filter((project) => {
+    const inFilter = filter === "all" || project.category === filter;
+    const inQuery =
+      !q || [project.title, project.blurb, ...project.tech].join(" ").toLowerCase().includes(q);
+    return inFilter && inQuery;
+  });
 
   return (
-    <Section id="projects" title="Projects">
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {projects.map((project) => (
-          <Project key={project.title} {...project} />
-        ))}
+    <section id="projects" aria-labelledby="projects-h" className="section-screen">
+      <div className="wrap">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-[640px]">
+            <h2
+              id="projects-h"
+              className="text-[32px] leading-[1.06] tracking-[-0.035em] sm:text-[40px] md:text-[44px]"
+            >
+              Three projects, three problems.
+            </h2>
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center gap-2">
+          {filters.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={filter === item.id}
+              onClick={() => setFilter(item.id)}
+              className="chip h-9 px-4 text-[13px]"
+            >
+              {item.label}
+            </button>
+          ))}
+          {q && (
+            <button
+              type="button"
+              onClick={onClear}
+              className="ml-1 text-[13px] font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+            >
+              Clear “{query}”
+            </button>
+          )}
+        </div>
+
+        {visible.length > 0 ? (
+          <div className="mt-5 grid gap-4 md:mt-6 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+            {visible.map((project) => (
+              <article
+                key={project.slug}
+                id={`project-${project.slug}`}
+                className="group card flex scroll-mt-[168px] flex-col overflow-hidden transition-[border-color,box-shadow] duration-200 hover:border-[#a7adad] hover:shadow-card"
+              >
+                <div className="aspect-[21/10] border-b border-line-soft bg-surface p-3.5 sm:aspect-[16/9]">
+                  <ProjectDiagram project={project} />
+                </div>
+                <div className="flex flex-1 flex-col p-3.5">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-[18px] font-semibold leading-snug tracking-[-0.02em]">
+                      {project.title}
+                    </h3>
+                    <span className="shrink-0 text-[12px] text-ink-muted">{project.year}</span>
+                  </div>
+                  <p className="mt-2 text-[16px] leading-[1.55] text-ink-soft">{project.blurb}</p>
+                  <ul className="mt-2 flex flex-wrap gap-1.5">
+                    {project.tech.map((tech) => (
+                      <li key={tech} className="tag">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                  {project.link && (
+                    <a
+                      href={project.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-auto inline-flex items-center gap-1 pt-4 text-[13px] font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+                    >
+                      {project.link.label}
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-6 flex flex-col items-start rounded-lg border border-dashed border-line bg-surface p-8">
+            <SearchX className="h-6 w-6 text-ink-muted" aria-hidden="true" />
+            <h3 className="mt-3 text-[18px] font-semibold">No project matches “{query}”.</h3>
+            <p className="mt-1 max-w-[52ch] text-[14px] leading-6 text-ink-muted">
+              Try a tool or a topic: React, Azure, Python, OCR, Gemini.
+            </p>
+            <button
+              type="button"
+              onClick={onClear}
+              className="btn btn-secondary mt-4 h-10 text-[14px]"
+            >
+              Clear the search
+            </button>
+          </div>
+        )}
       </div>
-    </Section>
+    </section>
   );
 };
 
-export default ProjectsSection;
+export default Projects;

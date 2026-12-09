@@ -1,194 +1,238 @@
-import React, { useState } from "react";
-import Section from "./Section";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent } from "@/components/ui/card";
-import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
+import {
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+} from "lucide-react";
+import { person } from "@/data/portfolio";
 
-const ContactSection: React.FC = () => {
-  const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: ""
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
+type Field = "name" | "email" | "subject" | "message";
+type Values = Record<Field, string>;
+type Errors = Partial<Record<Field, string>>;
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+const emptyValues: Values = { name: "", email: "", subject: "", message: "" };
+
+const Contact = () => {
+  const [values, setValues] = useState<Values>(emptyValues);
+  const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState("");
+
+  const update = (field: Field, value: string) => {
+    setValues((current) => ({ ...current, [field]: value }));
+    if (errors[field]) setErrors((current) => ({ ...current, [field]: undefined }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate form submission
-    setTimeout(() => {
-      toast({
-        title: "Message Sent!",
-        description: "Thank you for reaching out. I'll get back to you soon.",
-      });
-      setFormData({
-        name: "",
-        email: "",
-        subject: "",
-        message: ""
-      });
-      setIsSubmitting(false);
-    }, 1000);
+  const validate = (): Errors => {
+    const next: Errors = {};
+    if (!values.name.trim()) next.name = "Write the name I should reply to.";
+    if (!values.email.trim()) next.email = "Write an email address, like name@domain.com.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()))
+      next.email = "Write a full email address with an @ and a dot.";
+    if (!values.subject.trim()) next.subject = "Write a subject for the message.";
+    if (!values.message.trim()) next.message = "Write the message you want to send.";
+    return next;
   };
+
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const next = validate();
+    setErrors(next);
+    const first = (Object.keys(next) as Field[])[0];
+    if (first) {
+      setStatus(`${Object.keys(next).length} fields need a fix before the email can open.`);
+      document.getElementById(`contact-${first}`)?.focus();
+      return;
+    }
+    const subject = encodeURIComponent(values.subject.trim());
+    const body = encodeURIComponent(
+      `${values.message.trim()}\n\n— ${values.name.trim()} (${values.email.trim()})`,
+    );
+    window.location.href = `mailto:${person.email}?subject=${subject}&body=${body}`;
+    setStatus(
+      "Your email app should open with the message ready. Nothing sends until you press send there.",
+    );
+  };
+
+  const fields: {
+    id: Field;
+    label: string;
+    type: string;
+    autoComplete: string;
+    span: string;
+  }[] = [
+    { id: "name", label: "Name", type: "text", autoComplete: "name", span: "sm:col-span-1" },
+    { id: "email", label: "Email", type: "email", autoComplete: "email", span: "sm:col-span-1" },
+    { id: "subject", label: "Subject", type: "text", autoComplete: "off", span: "sm:col-span-2" },
+  ];
 
   return (
-    <Section id="contact" title="Contact Me">
-      <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-        <div>
-          <Card>
-            <CardContent className="pt-6">
-              <div className="space-y-6">
-                <div className="flex items-center">
-                  <Mail className="h-5 w-5 mr-3 text-primary" />
-                  <div>
-                    <h3 className="font-medium">Email</h3>
-                    <a 
-                      href="mailto:prathameshzade8@gmail.com" 
-                      className="text-foreground/80 hover:text-primary transition-colors"
-                    >
-                      prathameshzade8@gmail.com
-                    </a>
-                  </div>
-                </div>
-                
-                <div className="flex items-center">
-                  <Phone className="h-5 w-5 mr-3 text-primary" />
-                  <div>
-                    <h3 className="font-medium">Phone</h3>
-                    <a 
-                      href="tel:8087544858" 
-                      className="text-foreground/80 hover:text-primary transition-colors"
-                    >
-                      8087544858
-                    </a>
-                  </div>
-                </div>
-                
-                <div className="flex items-center">
-                  <MapPin className="h-5 w-5 mr-3 text-primary" />
-                  <div>
-                    <h3 className="font-medium">Location</h3>
-                    <p className="text-foreground/80">Pune, Maharashtra, India - 411045</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-center">
-                  <Linkedin className="h-5 w-5 mr-3 text-primary" />
-                  <div>
-                    <h3 className="font-medium">LinkedIn</h3>
-                    <a 
-                      href="https://www.linkedin.com/in/prathameshz" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="text-foreground/80 hover:text-primary transition-colors"
-                    >
-                      linkedin.com/in/prathameshz
-                    </a>
-                  </div>
-                </div>
-                
-                <div className="flex items-center">
-                  <Github className="h-5 w-5 mr-3 text-primary" />
-                  <div>
-                    <h3 className="font-medium">GitHub</h3>
-                    <a 
-                      href="https://github.com/prathameshza" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="text-foreground/80 hover:text-primary transition-colors"
-                    >
-                      github.com/prathameshza
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+    <section id="contact" aria-labelledby="contact-h" className="section-screen !pb-16">
+      <div className="wrap">
+        <div className="max-w-[640px]">
+          <h2
+            id="contact-h"
+            className="text-[32px] leading-[1.06] tracking-[-0.035em] sm:text-[40px] md:text-[44px]"
+          >
+            Tell me what you're building.
+          </h2>
+          <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.6] text-ink-soft">
+            Email is the best way to reach me. The form below opens your email app with the
+            message filled in.
+          </p>
         </div>
-        
-        <div>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label htmlFor="name" className="block mb-1 font-medium">
-                Name
-              </label>
-              <Input
-                id="name"
-                name="name"
-                placeholder="Your name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-              />
+
+        <div className="mt-7 grid gap-6 lg:grid-cols-12 lg:items-stretch">
+          <div className="card flex h-full flex-col overflow-hidden shadow-card lg:col-span-6">
+            <div className="border-b border-line-soft bg-surface px-4 py-3">
+              <p className="text-[15px] font-semibold">Reach me</p>
             </div>
-            
-            <div>
-              <label htmlFor="email" className="block mb-1 font-medium">
-                Email
-              </label>
-              <Input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="Your email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-              />
+            <ul className="flex flex-1 flex-col divide-y divide-line-soft">
+              {[
+                {
+                  icon: Mail,
+                  label: "Email",
+                  value: person.email,
+                  href: `mailto:${person.email}`,
+                  external: false,
+                },
+                {
+                  icon: Phone,
+                  label: "Phone",
+                  value: person.phone,
+                  href: person.phoneHref,
+                  external: false,
+                },
+                {
+                  icon: Linkedin,
+                  label: "LinkedIn",
+                  value: person.linkedin.label,
+                  href: person.linkedin.href,
+                  external: true,
+                },
+                {
+                  icon: Github,
+                  label: "GitHub",
+                  value: person.github.label,
+                  href: person.github.href,
+                  external: true,
+                },
+              ].map((row) => (
+                <li key={row.label} className="flex-1">
+                  <a
+                    href={row.href}
+                    {...(row.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className="flex h-full items-center gap-3 px-4 py-3.5 transition-colors hover:bg-surface"
+                  >
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line-soft bg-surface text-ink-soft">
+                      <row.icon className="h-[17px] w-[17px]" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-[12px] leading-4 text-ink-muted">
+                        {row.label}
+                      </span>
+                      <span className="block truncate text-[14px] font-medium text-ink">
+                        {row.value}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+              <li className="flex items-center gap-3 px-4 py-3.5">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line-soft bg-surface text-ink-soft">
+                  <MapPin className="h-[17px] w-[17px]" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block text-[12px] leading-4 text-ink-muted">Location</span>
+                  <span className="block text-[14px] font-medium text-ink">Pune, Maharashtra</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <form
+            onSubmit={submit}
+            noValidate
+            className="card h-full border-line bg-surface p-5 shadow-card md:p-6 lg:col-span-6"
+            aria-describedby="contact-note"
+          >
+            <div className="grid gap-4 sm:grid-cols-2">
+              {fields.map((field) => (
+                <div key={field.id} className={field.span}>
+                  <label htmlFor={`contact-${field.id}`} className="field-label">
+                    {field.label}
+                  </label>
+                  <input
+                    id={`contact-${field.id}`}
+                    type={field.type}
+                    autoComplete={field.autoComplete}
+                    value={values[field.id]}
+                    onChange={(event) => update(field.id, event.target.value)}
+                    aria-invalid={Boolean(errors[field.id])}
+                    aria-describedby={errors[field.id] ? `contact-${field.id}-error` : undefined}
+                    className="field-input"
+                    placeholder={
+                      field.id === "name"
+                        ? "Your name"
+                        : field.id === "email"
+                          ? "you@domain.com"
+                          : "What it's about"
+                    }
+                  />
+                  {errors[field.id] && (
+                    <p
+                      id={`contact-${field.id}-error`}
+                      className="mt-1.5 text-[12.5px] leading-4 text-danger"
+                    >
+                      {errors[field.id]}
+                    </p>
+                  )}
+                </div>
+              ))}
+
+              <div className="sm:col-span-2">
+                <label htmlFor="contact-message" className="field-label">
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={4}
+                  value={values.message}
+                  onChange={(event) => update("message", event.target.value)}
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? "contact-message-error" : undefined}
+                  className="field-input h-auto py-3"
+                  placeholder="What are you working on?"
+                />
+                {errors.message && (
+                  <p id="contact-message-error" className="mt-1.5 text-[12.5px] leading-4 text-danger">
+                    {errors.message}
+                  </p>
+                )}
+              </div>
             </div>
-            
-            <div>
-              <label htmlFor="subject" className="block mb-1 font-medium">
-                Subject
-              </label>
-              <Input
-                id="subject"
-                name="subject"
-                placeholder="Subject"
-                value={formData.subject}
-                onChange={handleChange}
-                required
-              />
+
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <button type="submit" className="btn btn-primary">
+                <Send className="h-4 w-4" aria-hidden="true" />
+                Send message
+              </button>
+              <p id="contact-note" className="text-[12.5px] leading-5 text-ink-muted">
+                This opens your email app with the message filled in.
+              </p>
             </div>
-            
-            <div>
-              <label htmlFor="message" className="block mb-1 font-medium">
-                Message
-              </label>
-              <Textarea
-                id="message"
-                name="message"
-                placeholder="Your message"
-                value={formData.message}
-                onChange={handleChange}
-                rows={5}
-                required
-              />
-            </div>
-            
-            <Button 
-              type="submit" 
-              className="w-full"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? "Sending..." : "Send Message"}
-            </Button>
+            <p role="status" className="mt-3 min-h-5 text-[13px] leading-5 text-ink-soft">
+              {status}
+            </p>
           </form>
         </div>
       </div>
-    </Section>
+    </section>
   );
 };
 
-export default ContactSection;
+export default Contact;

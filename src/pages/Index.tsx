@@ -1,46 +1,40 @@
-
-import React, { useEffect } from "react";
+import { useCallback, useState } from "react";
 import Header from "@/components/Header";
-import HeroSection from "@/components/HeroSection";
-import AboutSection from "@/components/AboutSection";
-import ExperienceSection from "@/components/ExperienceSection";
-import ProjectsSection from "@/components/ProjectsSection";
-import SkillsSection from "@/components/SkillsSection";
-import EducationSection from "@/components/EducationSection";
-import CertificationsSection from "@/components/CertificationsSection";
-import ContactSection from "@/components/ContactSection";
+import Hero from "@/components/HeroSection";
+import About from "@/components/AboutSection";
+import Experience from "@/components/ExperienceSection";
+import ZedlabsProducts from "@/components/ZedlabsProducts";
+import Projects from "@/components/ProjectsSection";
+import Skills from "@/components/SkillsSection";
+import Credentials from "@/components/CredentialsSection";
+import Contact from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
-const Index: React.FC = () => {
-  // Set up theme preference on initial load
-  useEffect(() => {
-    const isDarkMode = localStorage.getItem("theme") === "dark" || 
-      (!localStorage.getItem("theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    
-    if (isDarkMode) {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    }
+const Index = () => {
+  const [query, setQuery] = useState("");
+
+  const search = useCallback((value: string) => {
+    setQuery(value);
+    window.requestAnimationFrame(() => {
+      document.getElementById("projects")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   }, []);
 
+  const clear = useCallback(() => setQuery(""), []);
+
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen bg-white">
       <Header />
-      
-      <main className="flex-grow">
-        <HeroSection />
-        <AboutSection />
-        <ExperienceSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <CertificationsSection />
-        <EducationSection />
-        <ContactSection />
+      <main id="top">
+        <Hero onSearch={search} />
+        <About />
+        <Experience />
+        <ZedlabsProducts />
+        <Projects query={query} onClear={clear} />
+        <Skills query={query} onClear={clear} />
+        <Credentials />
+        <Contact />
       </main>
-      
       <Footer />
     </div>
   );
