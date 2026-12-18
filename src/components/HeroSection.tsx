@@ -22,8 +22,8 @@ const Hero = ({ onSearch }: HeroProps) => {
           </h1>
 
           <p className="enter enter-2 mt-5 max-w-[46ch] text-[17px] leading-[1.55] text-ink-soft md:text-[19px] md:leading-[1.6]">
-            I build Android apps and developer tools at Zedlabs in Pune, after a year on React and
-            Spring Boot at ITC Infotech. BE in AI and data science.
+            I build Android apps and developer tools at CodingEra Software in Pune, after a year
+            on React and Spring Boot at ITC Infotech. BE in AI and data science.
           </p>
 
           <div className="enter enter-3 mt-6 flex flex-wrap items-center gap-2">
@@ -59,12 +59,12 @@ const Hero = ({ onSearch }: HeroProps) => {
             Prathamesh Zade
           </p>
           <p className="mt-1 text-[15px] leading-6 text-ink-soft">
-            Software Developer at Zedlabs
+            Software Developer at CodingEra Software
           </p>
 
           <dl className="mt-5 space-y-0 border-t border-line-soft text-[14px]">
             {[
-              ["Currently", "Zedlabs, Pune"],
+              ["Currently", "CodingEra Software, Pune"],
               ["Before", "ITC Infotech, 2024–25"],
               ["Result", "8.47 / 10 CGPA"],
               ["Certified", "Azure and AWS, 4 in all"],

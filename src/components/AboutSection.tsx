@@ -33,8 +33,8 @@ const About = () => {
           </h2>
           <div className="mt-6 max-w-[56ch] space-y-4 text-[16px] leading-[1.65] text-ink-soft md:text-[17px]">
             <p>
-              I'm Prathamesh, a software developer in Pune. At Zedlabs I build Android apps and
-              developer tools. Before that, a year at ITC Infotech: React interfaces for an
+              I'm Prathamesh, a software developer in Pune. At CodingEra Software I build Android
+              apps and developer tools. Before that, a year at ITC Infotech: React interfaces for an
               agricultural platform, wired to Spring Boot APIs and shipped through Azure DevOps.
             </p>
             <p>

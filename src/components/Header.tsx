@@ -158,7 +158,7 @@ const Header = () => {
             )}
             <p className="ml-auto flex items-center gap-1.5 text-[13px] text-ink-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-[#067d62]" aria-hidden="true" />
-              Currently at <span className="font-medium text-ink">Zedlabs</span>
+              Currently at <span className="font-medium text-ink">CodingEra Software</span>
             </p>
           </div>
         </nav>

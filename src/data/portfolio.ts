@@ -26,7 +26,7 @@ export const person = {
   name: "Prathamesh Zade",
   firstName: "Prathamesh",
   role: "Software developer",
-  employer: "Zedlabs",
+  employer: "CodingEra Software",
   jobTitle: "Software Developer",
   location: "Pune, Maharashtra",
   startYear: "2024",
@@ -37,13 +37,12 @@ export const person = {
   github: { label: "github.com/prathameshza", href: "https://github.com/prathameshza" },
   degree: "BE, AI & data science",
   cgpa: "8.47",
-  zedlabs: "https://zedlabs.vercel.app/",
 };
 
 export const navItems = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
-  { label: "Products", href: "#zedlabs" },
+  { label: "Products", href: "#products" },
   { label: "Projects", href: "#projects", menu: true },
   { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
@@ -53,14 +52,14 @@ export const profileRows = [
   {
     icon: "briefcase",
     title: "Software Developer",
-    sub: "Zedlabs, Pune",
+    sub: "CodingEra Software, Pune",
     href: "#experience",
   },
   {
     icon: "package",
     title: "Seven products",
     sub: "Notebook, WebCodeBox, Shaderboy and more",
-    href: "#zedlabs",
+    href: "#products",
   },
   {
     icon: "wrench",
@@ -223,7 +222,7 @@ export const education = [
   },
 ];
 
-export type ZedProduct = {
+export type Product = {
   slug: string;
   name: string;
   category: string;
@@ -232,7 +231,7 @@ export type ZedProduct = {
   glyph: "notes" | "code" | "shader" | "controller" | "retro" | "ai" | "pc";
 };
 
-export const zedlabsProducts: ZedProduct[] = [
+export const products: Product[] = [
   {
     slug: "notebook",
     name: "Notebook",

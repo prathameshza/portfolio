@@ -9,9 +9,9 @@ import {
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
-import { person, zedlabsProducts, type ZedProduct } from "@/data/portfolio";
+import { products, type Product } from "@/data/portfolio";
 
-const glyphs: Record<ZedProduct["glyph"], LucideIcon> = {
+const glyphs: Record<Product["glyph"], LucideIcon> = {
   notes: NotebookPen,
   code: Code2,
   shader: Sparkles,
@@ -21,35 +21,25 @@ const glyphs: Record<ZedProduct["glyph"], LucideIcon> = {
   pc: MonitorSmartphone,
 };
 
-const ZedlabsProducts = () => {
+const ProductsSection = () => {
   return (
-    <section id="zedlabs" aria-labelledby="zedlabs-h" className="section-screen">
+    <section id="products" aria-labelledby="products-h" className="section-screen">
       <div className="wrap">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-[640px]">
-            <h2
-              id="zedlabs-h"
-              className="text-[32px] leading-[1.06] tracking-[-0.035em] sm:text-[40px] md:text-[44px]"
-            >
-              Products I built at Zedlabs.
-            </h2>
-            <p className="mt-3 max-w-[54ch] text-[16px] leading-[1.6] text-ink-soft">
-              Android apps and developer tools from the studio's shelf, each with its own page.
-            </p>
-          </div>
-          <a
-            href={person.zedlabs}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link inline-flex items-center gap-1.5 text-[15px] font-medium"
+        <div className="max-w-[640px]">
+          <h2
+            id="products-h"
+            className="text-[32px] leading-[1.06] tracking-[-0.035em] sm:text-[40px] md:text-[44px]"
           >
-            Visit Zedlabs
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+            Products I've built.
+          </h2>
+          <p className="mt-3 max-w-[54ch] text-[16px] leading-[1.6] text-ink-soft">
+            Android apps and developer tools, from the first screen to the store listing. Each has
+            its own page.
+          </p>
         </div>
 
         <ul className="mt-6 border-t border-line-soft">
-          {zedlabsProducts.map((product) => {
+          {products.map((product) => {
             const Glyph = glyphs[product.glyph];
             return (
               <li key={product.slug} className="border-b border-line-soft">
@@ -90,4 +80,4 @@ const ZedlabsProducts = () => {
   );
 };
 
-export default ZedlabsProducts;
+export default ProductsSection;

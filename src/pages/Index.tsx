@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/HeroSection";
 import About from "@/components/AboutSection";
 import Experience from "@/components/ExperienceSection";
-import ZedlabsProducts from "@/components/ZedlabsProducts";
+import ProductsSection from "@/components/ProductsSection";
 import Projects from "@/components/ProjectsSection";
 import Skills from "@/components/SkillsSection";
 import Credentials from "@/components/CredentialsSection";
@@ -29,7 +29,7 @@ const Index = () => {
         <Hero onSearch={search} />
         <About />
         <Experience />
-        <ZedlabsProducts />
+        <ProductsSection />
         <Projects query={query} onClear={clear} />
         <Skills query={query} onClear={clear} />
         <Credentials />

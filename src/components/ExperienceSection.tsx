@@ -1,5 +1,5 @@
 import { ArrowRight, CalendarDays } from "lucide-react";
-import { zedlabsProducts } from "@/data/portfolio";
+import { products } from "@/data/portfolio";
 
 const Experience = () => {
   return (
@@ -18,7 +18,7 @@ const Experience = () => {
             </p>
           </div>
           <a
-            href="#zedlabs"
+            href="#products"
             className="link inline-flex items-center gap-1.5 text-[15px] font-medium"
           >
             See the products
@@ -29,15 +29,15 @@ const Experience = () => {
         <div className="mt-8 grid gap-6 lg:grid-cols-12">
           <article className="card flex flex-col overflow-hidden shadow-card lg:col-span-6">
             <div className="flex flex-wrap items-center gap-3 border-b border-line-soft bg-surface px-5 py-4">
-              <span className="flex h-12 w-[116px] shrink-0 items-center justify-center rounded-md border border-line-soft bg-white px-2">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-md border border-line-soft bg-white p-1.5">
                 <img
-                  src="/logos/zedlabs-logo.png"
-                  alt="Zedlabs"
-                  className="max-h-7 w-auto max-w-full object-contain"
+                  src="/logos/codingera.png"
+                  alt="CodingEra Software"
+                  className="h-full w-full object-contain"
                 />
               </span>
               <div>
-                <p className="text-[17px] font-semibold leading-6">Zedlabs</p>
+                <p className="text-[17px] font-semibold leading-6">CodingEra Software</p>
                 <p className="text-[13px] text-ink-muted">Software Developer</p>
               </div>
               <p className="ml-auto flex items-center gap-1.5 text-[12px] text-ink-muted">
@@ -62,11 +62,11 @@ const Experience = () => {
               <div className="mt-4 border-t border-line-soft pt-4">
                 <p className="text-[12px] font-medium text-ink-muted">Products</p>
                 <p className="mt-1 text-[13px] leading-6 text-ink-soft">
-                  {zedlabsProducts.map((product) => product.name).join(" · ")}
+                  {products.map((product) => product.name).join(" · ")}
                 </p>
               </div>
               <a
-                href="#zedlabs"
+                href="#products"
                 className="link mt-auto inline-flex items-center gap-1 pt-4 text-[13px] font-medium"
               >
                 See each product
